@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.converter</groupId>
+  <artifactId>struts2spring-converter</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <name>Struts1.3 to SpringMVC6/OpenAPI Converter</name>
+  <description>
+    Command-line tool that converts a Struts 1.3 module (struts-config*.xml
+    + validation.xml + ActionForm sources) into Spring MVC 6 REST controller
+    skeletons, request/response DTOs annotated with Jakarta Bean Validation
+    and springdoc/OpenAPI 3 annotations, plus a standalone openapi.yaml.
+    Deliberately has zero third-party dependencies (only java.xml.* from the
+    JDK) so it builds and runs in fully offline environments - see
+    docs/DECISIONS.md.
+  </description>
+
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <build>
+    <finalName>struts2spring-converter</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.1</version>
+        <configuration>
+          <archive>
+            <manifest>
+              <mainClass>com.converter.Main</mainClass>
+            </manifest>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
